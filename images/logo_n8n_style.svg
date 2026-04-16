@@ -1,0 +1,25 @@
+<svg width="180" height="40" viewBox="0 0 180 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Icon: Abstract network nodes (n8n style) -->
+  <g id="icon">
+    <!-- Outer nodes -->
+    <circle cx="5" cy="8" r="3" fill="#E6647F"/>
+    <circle cx="5" cy="20" r="3" fill="#E6647F"/>
+    <circle cx="5" cy="32" r="3" fill="#E6647F"/>
+    
+    <!-- Center hub node (larger) -->
+    <circle cx="18" cy="20" r="4" fill="#E6647F"/>
+    
+    <!-- Right node -->
+    <circle cx="28" cy="20" r="3" fill="#E6647F"/>
+    
+    <!-- Connections to hub -->
+    <line x1="8" y1="8" x2="15" y2="17" stroke="#E6647F" stroke-width="2" stroke-linecap="round"/>
+    <line x1="8" y1="20" x2="14" y2="20" stroke="#E6647F" stroke-width="2" stroke-linecap="round"/>
+    <line x1="8" y1="32" x2="15" y2="23" stroke="#E6647F" stroke-width="2" stroke-linecap="round"/>
+    <line x1="22" y1="20" x2="25" y2="20" stroke="#E6647F" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  
+  <!-- Text -->
+  <text x="38" y="24" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-size="18" font-weight="700" fill="#FFFFFF" letter-spacing="-0.2">konex</text>
+  <text x="38" y="34" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-size="8" font-weight="500" fill="#71717A" letter-spacing="1">AUTOMATION</text>
+</svg>
