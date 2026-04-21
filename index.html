@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Konex Automation - Automatización con IA para clínicas y pymes: menos tareas repetitivas, más citas y mejor atención 24/7">
+    <meta name="keywords" content="automatización, IA, clínicas, pymes, WhatsApp, asistente virtual, CRM, n8n">
+    <title>Konex Automation | Automatización con IA para Clínicas y Pymes</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Theme init: apply saved theme before paint to avoid flash -->
+    <script>
+        (function () {
+            var saved = localStorage.getItem('konex-theme');
+            var theme = (saved === 'dark') ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+</head>
+
+<body>
+    <!-- Particles Background -->
+    <div class="particles-container" id="particles"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <div class="nav-logo">
+                <a href="#" aria-label="Ir al inicio"
+                    style="display: flex; align-items: center; text-decoration: none;">
+                    <img src="images/logo.svg?v=2" alt="Konex Automation" class="logo-img">
+                </a>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="nav-link">Inicio</a></li>
+                <li><a href="#servicios" class="nav-link">Servicios</a></li>
+                <li><a href="#casos" class="nav-link">Ejemplos de Aplicación</a></li>
+                <li><a href="#sobre" class="nav-link">Sobre Nosotros</a></li>
+                <li><a href="#contacto" class="btn-primary-small">Contactar</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema claro/oscuro"
+                    title="Cambiar tema">
+                    <span class="toggle-icon" id="toggleIcon">☀️</span>
+                </button>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="hero-label">
+                    <span>Partner tecnológico</span>
+                </div>
+                <h1 class="hero-title">
+                    Soluciones <span class="gradient-text">automatizadas</span> que hacen crecer tu negocio, incluso
+                    cuando no estás
+                </h1>
+                <p class="hero-subtitle">
+                    Diseñamos soluciones a medida que automatizan tareas, optimizan procesos y mejoran cómo funciona tu
+                    negocio en el día a día.
+                </p>
+                <div class="hero-cta">
+                    <a href="#contacto" class="btn-primary">
+                        <span>Automatizar mi Negocio</span>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                    <a href="#servicios" class="btn-secondary">
+                        <span>Ver Servicios</span>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Procesos automatizados</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">-50%</span>
+                        <span class="stat-label">TIEMPO en TAREAS MANUALES</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">+30%</span>
+                        <span class="stat-label">PRODUCTIVIDAD del EQUIPO</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="sphere-container">
+                    <div class="sphere">
+                        <div class="sphere-inner"></div>
+                        <div class="sphere-ring ring-1"></div>
+                        <div class="sphere-ring ring-2"></div>
+                        <div class="sphere-ring ring-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section class="social-proof">
+        <div class="container">
+            <p class="social-proof-text">Confiado por clínicas y pymes que quieren crecer revisar</p>
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <span class="tech-name">WhatsApp Business</span>
+                </div>
+                <div class="tech-item">
+                    <span class="tech-name">n8n</span>
+                </div>
+                <div class="tech-item">
+                    <span class="tech-name">OpenAI</span>
+                </div>
+                <div class="tech-item">
+                    <span class="tech-name">Airtable</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios Section -->
+    <section class="services" id="servicios">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">NUESTROS SERVICIOS</span>
+                <h2 class="section-title">Automatizaciones que <span class="gradient-text">transforman</span> tu negocio
+                </h2>
+                <p class="section-subtitle">Procesos, clientes y tareas funcionando automáticamente</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Service 1: Reseñas -->
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <img src="images/reseñas.png" alt="Generación de Reseñas Automática"
+                            class="service-cover-image">
+                    </div>
+                    <div class="service-card-body">
+                        <h3 class="service-card-title">Generación de Reseñas Automática</h3>
+                        <p class="service-card-desc">Pide opinión a tus clientes automáticamente y solicita reseñas solo
+                            a quienes han tenido una buena experiencia, mejorando tu reputación sin esfuerzo.</p>
+                    </div>
+                    <button class="service-add-btn" data-service="Generación de Reseñas Automática"
+                        aria-label="Añadir servicio">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Service 2: Citas -->
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <img src="images/recordatorios.png" alt="Recordatorios de Citas" class="service-cover-image">
+                    </div>
+                    <div class="service-card-body">
+                        <h3 class="service-card-title">Recordatorios de Citas</h3>
+                        <p class="service-card-desc">Envía recordatorios automáticos antes de cada cita para reducir
+                            ausencias y mantener tu agenda siempre llena.</p>
+                    </div>
+                    <button class="service-add-btn" data-service="Recordatorios de Citas" aria-label="Añadir servicio">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Service 3: Formularios -->
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <img src="images/formulario.png" alt="Gestión Automática de Formularios"
+                            class="service-cover-image">
+                    </div>
+                    <div class="service-card-body">
+                        <h3 class="service-card-title">Gestión Automática de Formularios</h3>
+                        <p class="service-card-desc">Recoge los datos de tus clientes automáticamente, guárdalos en tu
+                            sistema y responde al instante sin intervención manual.</p>
+                    </div>
+                    <button class="service-add-btn" data-service="Gestión Automática de Formularios"
+                        aria-label="Añadir servicio">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Service 4: Recuperación -->
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <img src="images/REACTIVACION_CLIENTES.png" alt="Recuperación de Clientes"
+                            class="service-cover-image">
+                    </div>
+                    <div class="service-card-body">
+                        <h3 class="service-card-title">Recuperación de Clientes</h3>
+                        <p class="service-card-desc">Vuelve a conectar con clientes que no han vuelto en tiempo mediante
+                            mensajes automáticos y aumenta tus ventas sin esfuerzo extra.</p>
+                    </div>
+                    <button class="service-add-btn" data-service="Recuperación de Clientes"
+                        aria-label="Añadir servicio">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Service 5: Chat Web -->
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <img src="images/chat_embedidoo.png" alt="Chat Automático en tu Web"
+                            class="service-cover-image">
+                    </div>
+                    <div class="service-card-body">
+                        <h3 class="service-card-title">Chat Automático en tu Web</h3>
+                        <p class="service-card-desc">Responde dudas de tus clientes al instante directamente desde tu
+                            web sin necesidad de llamadas ni atención manual constante.</p>
+                    </div>
+                    <button class="service-add-btn" data-service="Chat Automático en tu Web"
+                        aria-label="Añadir servicio">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Service 6: Emails -->
+                <div class="service-card">
+                    <div class="service-card-header" style="background:#07000e;">
+                        <img src="images/emailss.png" alt="Organización Inteligente de Emails"
+                            class="service-cover-image">
+                    </div>
+                    <div class="service-card-body">
+                        <h3 class="service-card-title">Organización Inteligente de Emails</h3>
+                        <p class="service-card-desc">Ordena tus correos automáticamente según su tipo para que
+                            encuentres lo importante al instante y ahorres tiempo cada día.</p>
+                    </div>
+                    <button class="service-add-btn" data-service="Organización Inteligente de Emails"
+                        aria-label="Añadir servicio">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Service 7: Personalizado -->
+                <div class="service-card">
+                    <div class="service-card-header">
+                        <img src="images/perso.png" alt="Servicio Personalizado" class="service-cover-image">
+                    </div>
+                    <div class="service-card-body">
+                        <h3 class="service-card-title">Servicio Personalizado</h3>
+                        <p class="service-card-desc">¿No encuentras lo que buscas? Cuéntanos cómo funciona tu negocio y
+                            diseñaremos una automatización adaptada exactamente a tus necesidades.</p>
+                    </div>
+                    <button class="service-add-btn" data-service="Personalizado / Otro" aria-label="Añadir servicio">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Beneficios Section -->
+
+
+    <!-- Casos de Uso -->
+    <section class="use-cases" id="casos">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">ejemplos de aplicación</span>
+                <h2 class="section-title">Diferentes formas de aplicar la <span
+                        class="gradient-text">automatización</span> en tu negocio
+                </h2>
+                <p class="section-subtitle">Adaptado a distintos tipos de empresa</p>
+            </div>
+
+            <div class="use-cases-grid">
+                <div class="use-case-card glass-card">
+
+                    <h3 class="use-case-title">Clínicas y Centros Médicos</h3>
+                    <ul class="use-case-list">
+                        <li>Gestión de citas y recordatorios</li>
+                        <li>Respuestas automáticas a pacientes</li>
+                        <li>Seguimiento de consultas</li>
+                        <li>Solicitud de reseñas tras la visita</li>
+                    </ul>
+                </div>
+
+                <div class="use-case-card glass-card">
+
+                    <h3 class="use-case-title">Gestorías y Asesorías</h3>
+                    <ul class="use-case-list">
+                        <li>Recepción y organización de documentos</li>
+                        <li>Clasificación automática de emails</li>
+                        <li>Avisos de plazos importantes</li>
+                        <li>Comunicación con clientes</li>
+                    </ul>
+                </div>
+
+                <div class="use-case-card glass-card">
+                    <h3 class="use-case-title">Inmobiliarias</h3>
+                    <ul class="use-case-list">
+                        <li>Respuesta a consultas de propiedades</li>
+                        <li>Gestión de visitas y recordatorios</li>
+                        <li>Seguimiento de interesados</li>
+                        <li>Organización de oportunidades</li>
+                    </ul>
+                </div>
+
+                <div class="use-case-card glass-card">
+                    <h3 class="use-case-title">Servicios Profesionales</h3>
+                    <ul class="use-case-list">
+                        <li>Captación de clientes</li>
+                        <li>Automatización de formularios</li>
+                        <li>Seguimiento comercial</li>
+                        <li>Gestión de tareas y clientes</li>
+                    </ul>
+                </div>
+                <div class="use-case-card glass-card">
+
+                    <h3 class="use-case-title">Tiendas Online</h3>
+                    <ul class="use-case-list">
+                        <li>Respuesta a consultas de clientes</li>
+                        <li>Seguimiento de pedidos o incidencias</li>
+                        <li>Recuperación de clientes inactivos</li>
+                        <li>Atención automática básica</li>
+                    </ul>
+                </div>
+                <div class="use-case-card glass-card">
+
+                    <h3 class="use-case-title">Hostelería</h3>
+                    <ul class="use-case-list">
+                        <li>Confirmación y recordatorio de reservas</li>
+                        <li>Solicitud de opiniones y reseñas tras la visita</li>
+                        <li>Respuesta a dudas frecuentes</li>
+                        <li>Comunicación con clientes</li>
+                    </ul>
+                </div>
+                <div class="use-case-card glass-card">
+
+                    <h3 class="use-case-title">Gimnasios y centros deportivos</h3>
+                    <ul class="use-case-list">
+                        <li>Recordatorios de clases o sesiones</li>
+                        <li>Seguimiento de clientes inactivos</li>
+                        <li>Comunicación con socios</li>
+                        <li>Gestión de consultas</li>
+                    </ul>
+                </div>
+                <div class="use-case-card glass-card">
+
+                    <h3 class="use-case-title">Academias y formación</h3>
+                    <ul class="use-case-list">
+                        <li>Gestión de alumnos y consultas</li>
+                        <li>Recordatorios de clases o eventos</li>
+                        <li>Seguimiento de interesados</li>
+                        <li>Comunicación automática</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Nosotros -->
+    <section class="about" id="sobre">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <span class="section-label">SOBRE NOSOTROS</span>
+
+                    <p class="about-description">
+                        En <strong>Konex Automation</strong> diseñamos sistemas que reducen la carga
+                        operativa de tu negocio y te devuelven tiempo para centrarte en lo que realmente genera valor.
+                    </p>
+                    <p class="about-description">
+                        No trabajamos con automatizaciones aisladas. Construimos soluciones integradas que organizan tus
+                        procesos, conectan tus herramientas y eliminan fricciones en el día a día.
+
+                        Analizamos dónde se pierde tiempo seguimientos manuales, respuestas tardías, tareas repetitivas
+                        o falta de organización y lo transformamos en un sistema ágil, estructurado y preparado para
+                        crecer.
+                    </p>
+                    <p class="about-description">
+                        Nuestro enfoque no solo mejora la eficiencia interna, sino también la experiencia del cliente:
+                        respuestas más rápidas, menos oportunidades perdidas y procesos más fiables desde el primer
+                        contacto.
+                    </p>
+                    <p class="about-description">
+                        Nuestro objetivo es claro: ayudarte a construir un sistema de trabajo que soporte el crecimiento
+                        sin aumentar el caos operativo.
+                    </p>
+
+                </div>
+                <div class="about-visual">
+                    <div class="about-card glass-card">
+                        <div class="about-team">
+                            <div class="team-member">
+                                <div class="team-avatar"><img src="images/ALEX.JPEG" alt="Álex Alonso"></div>
+                                <div class="team-info">
+                                    <h4>Álex Alonso</h4>
+                                    <p>Co-fundador</p>
+                                </div>
+                            </div>
+
+                            <div class="team-member">
+                                <div class="team-avatar">CP</div>
+                                <div class="team-info">
+                                    <h4>Carlos Planes</h4>
+                                    <p>Co-fundador</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contacto">
+        <div class="container">
+            <div class="contact-wrapper">
+                <!-- Left: CTA Content -->
+                <div class="contact-info">
+                    <span class="section-label">CONTACTO</span>
+                    <h2 class="section-title">Veamos como <span class="gradient-text">automatizar</span> tu negocio
+                    </h2>
+                    <p class="contact-description">
+                        Cuéntanos tu caso y estudiaremos qué solución encaja mejor con tu negocio.
+                    </p>
+
+                    <div class="contact-methods">
+                        <div class="contact-note">
+
+                            <div class="contact-method">
+
+                                <div class="method-info">
+                                    <h4>Email</h4>
+                                    <a href="mailto:konex@konexautomation.com">konex@konexautomation.com</a>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                    <div class="contact-note">
+                        <p>⚡ <strong>Respuesta en menos de 24 horas</strong></p>
+
+                    </div>
+                </div>
+
+                <!-- Right: Contact Form -->
+                <div class="contact-form-container">
+                    <form class="contact-form glass-card" id="contactForm">
+                        <h3 class="form-title">Analicemos tu negocio</h3>
+                        <p class="form-subtitle">Revisaremos tu caso y te contactaremos para comentar los siguientes
+                            pasos.</p>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="name" class="form-label">Nombre completo *</label>
+                                <input type="text" id="name" name="name" class="form-input" placeholder="Tu nombre"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email *</label>
+                                <input type="email" id="email" name="email" class="form-input"
+                                    placeholder="tu@email.com" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone" class="form-label">Teléfono / WhatsApp *</label>
+                                <input type="tel" id="phone" name="phone" class="form-input"
+                                    placeholder="+34 600 000 000" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="company" class="form-label">Empresa / Negocio *</label>
+                                <input type="text" id="company" name="company" class="form-input"
+                                    placeholder="Nombre de tu empresa" required>
+                            </div>
+
+
+                        </div>
+
+                        <!-- Servicios de interés -->
+                        <div class="form-group form-group-full">
+                            <label class="form-label">Servicios de interés</label>
+                            <div class="services-multiselect" id="servicesMultiselect">
+                                <div class="services-multiselect-header" id="servicesHeader"
+                                    onclick="toggleServicesDropdown()">
+                                    <span id="servicesHeaderLabel">Selecciona los servicios</span>
+                                    <svg class="services-chevron" id="servicesChevron" width="16" height="16"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="6 9 12 15 18 9" />
+                                    </svg>
+                                </div>
+                                <div class="services-multiselect-dropdown" id="servicesDropdown">
+                                    <label class="services-option" data-service="Generación de Reseñas Automática">
+                                        <input type="checkbox" class="service-checkbox"
+                                            value="Generación de Reseñas Automática" onchange="onDropdownChange(this)">
+                                        <span class="services-option-check"></span>
+                                        <span>Generación de Reseñas Automática</span>
+                                    </label>
+                                    <label class="services-option" data-service="Recordatorios de Citas">
+                                        <input type="checkbox" class="service-checkbox" value="Recordatorios de Citas"
+                                            onchange="onDropdownChange(this)">
+                                        <span class="services-option-check"></span>
+                                        <span>Recordatorios de Citas</span>
+                                    </label>
+                                    <label class="services-option" data-service="Gestión Automática de Formularios">
+                                        <input type="checkbox" class="service-checkbox"
+                                            value="Gestión Automática de Formularios" onchange="onDropdownChange(this)">
+                                        <span class="services-option-check"></span>
+                                        <span>Gestión Automática de Formularios</span>
+                                    </label>
+                                    <label class="services-option" data-service="Recuperación de Clientes">
+                                        <input type="checkbox" class="service-checkbox" value="Recuperación de Clientes"
+                                            onchange="onDropdownChange(this)">
+                                        <span class="services-option-check"></span>
+                                        <span>Recuperación de Clientes</span>
+                                    </label>
+                                    <label class="services-option" data-service="Chat Automático en tu Web">
+                                        <input type="checkbox" class="service-checkbox"
+                                            value="Chat Automático en tu Web" onchange="onDropdownChange(this)">
+                                        <span class="services-option-check"></span>
+                                        <span>Chat Automático en tu Web</span>
+                                    </label>
+                                    <label class="services-option" data-service="Organización Inteligente de Emails">
+                                        <input type="checkbox" class="service-checkbox"
+                                            value="Organización Inteligente de Emails"
+                                            onchange="onDropdownChange(this)">
+                                        <span class="services-option-check"></span>
+                                        <span>Organización Inteligente de Emails</span>
+                                    </label>
+                                    <label class="services-option services-option-custom"
+                                        data-service="Personalizado / Otro">
+                                        <input type="checkbox" class="service-checkbox" value="Personalizado / Otro"
+                                            onchange="onDropdownChange(this)">
+                                        <span class="services-option-check"></span>
+                                        <span>✦ Personalizado / Otro</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <input type="hidden" name="services" id="servicesHiddenInput">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message" class="form-label">Mensaje *</label>
+                            <textarea id="message" name="message" class="form-textarea"
+                                placeholder="Explica brevemente cómo funciona tu negocio y qué procesos te gustaría automatizar o mejorar."
+                                rows="5" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary btn-large btn-submit">
+                            <span>Solicitar diagnóstico</span>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+
+
+                    </form>
+
+                    <!-- Success Message (hidden by default) -->
+                    <div class="form-success glass-card" id="formSuccess" style="display: none;">
+                        <div class="success-icon">✅</div>
+                        <h3 class="success-title">¡Solicitud enviada con éxito!</h3>
+                        <p class="success-message">
+                            Gracias por contactarnos. Hemos recibido tu mensaje y te responderemos en breve.
+                        </p>
+                        <button class="btn-secondary" onclick="resetForm()">Enviar otra solicitud</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <img src="images/logo.svg?v=2" alt="Konex Automation" class="footer-logo">
+                    <p class="footer-description">
+                        Automatización de procesos adaptada a tu negocio.
+                    </p>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-title">Servicios</h4>
+                    <ul class="footer-links">
+                        <li><a href="#servicios">Generación de Reseñas Automatica</a></li>
+                        <li><a href="#servicios">Recordatorios de Citas</a></li>
+                        <li><a href="#servicios">Gestión Automática de Formularios</a></li>
+                        <li><a href="#servicios">Recuperación de Clientes</a></li>
+                        <li><a href="#servicios">Chat Automático en tu Web</a></li>
+                        <li><a href="#servicios">Organización Inteligente de Emails</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-title">Empresa</h4>
+                    <ul class="footer-links">
+                        <li><a href="#sobre">Sobre Nosotros</a></li>
+                        <li><a href="#casos">Casos de Uso</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-title">Contacto</h4>
+                    <ul class="footer-links">
+                        <li><a href="mailto:konex@konexautomation.com">konex@konexautomation.com</a></li>
+
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Konex Automation. Todos los derechos reservados.</p>
+                <p class="footer-location">🇪🇸 España</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>
